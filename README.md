@@ -35,11 +35,12 @@ The runner will be considered a failure if it takes more than 5 minutes.
 
 Currently implemented runners:
 
-| runner       | implementation                  | requires |
-|--------------|---------------------------------|----------|
-| `clojure`    | JVM Clojure via the Clojure CLI | `clojure` on PATH |
-| `babashka`   | Babashka                        | `bb` on PATH |
-| `clojure-rs` | clojure-rs via `clojure-rs run` | `clojure-rs` on PATH, or `CLOJURE_RS_BIN` |
+| runner        | implementation                        | requires |
+|---------------|---------------------------------------|----------|
+| `clojure`     | JVM Clojure via the Clojure CLI       | `clojure` on PATH |
+| `babashka`    | Babashka                              | `bb` on PATH |
+| `clojure-rs`  | clojure-rs via `clojure-rs run`       | `clojure-rs` on PATH, or `CLOJURE_RS_BIN` |
+| `jvm-alpha11` | JVM Clojure 1.13.0-alpha11 via `java` | `java` on PATH, `CLOJURE_JAR`, `CLOJURE_LIB_DIR` |
 
 ### tests/single-exec/*
 

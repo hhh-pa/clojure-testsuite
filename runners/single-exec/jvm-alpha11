@@ -1,0 +1,38 @@
+#! /bin/sh
+
+# Run a single-exec test with JVM Clojure 1.13.0-alpha11 on plain java.
+# That is the version clojure-rs reports. The clojure runner takes
+# whatever the Clojure CLI resolves; this one names its jars.
+# Requires: java on PATH, CLOJURE_JAR set to clojure-1.13.0-alpha11.jar,
+# and CLOJURE_LIB_DIR set to a directory holding spec.alpha-0.6.249.jar
+# and core.specs.alpha-0.6.148-alpha12.jar (the dependencies that
+# release declares).
+
+set -e
+set -u
+
+: "${CLOJURE_JAR:?set CLOJURE_JAR to clojure-1.13.0-alpha11.jar}"
+: "${CLOJURE_LIB_DIR:?set CLOJURE_LIB_DIR to the spec.alpha and core.specs.alpha jars}"
+
+t=$1
+
+cat $t
+
+set -x
+
+scratchdir=$(mktemp -d)
+cleanup () {
+  rm -rf "$scratchdir"
+}
+trap cleanup EXIT
+
+if ! java -cp "$CLOJURE_JAR:$CLOJURE_LIB_DIR/*" clojure.main "$t" > "$scratchdir/t.output" 2>&1
+then
+    cat "$scratchdir/t.output"
+    exit 1
+fi
+
+if ! diff -u "$t.expected" "$scratchdir/t.output"
+then
+    exit 1
+fi
