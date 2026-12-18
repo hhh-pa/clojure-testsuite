@@ -1,0 +1,20 @@
+#! /bin/sh
+
+if ! test -f README.md
+then
+    echo "run from the base directory." >&2
+    exit 1
+fi
+
+# clojure-rs can never pass these:
+# - 00041, 00042, 00045 (needs-java-interop): JVM host classes that
+#   clojure-rs does not emulate. 00043 and 00081 carry the same tag and
+#   pass, so they stay in.
+# - 00080: the JVM inlines the `inc` call site, so with-redefs does not
+#   reach it and the result is 6. clojure-rs rebinds uniformly and returns
+#   4 (rust/README.md, "Var rebinding and direct linking").
+printf '%s\n' \
+    ./tests/single-exec/00041.clj \
+    ./tests/single-exec/00042.clj \
+    ./tests/single-exec/00045.clj \
+    ./tests/single-exec/00080.clj
